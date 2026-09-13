@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>王兆霆 | 量化投资方向 · 金融专硕</title>
+<meta name="description" content="王兆霆的个人主页 —— 金融专业硕士，量化投资方向。关注因子建模、机器学习选股与组合风险管理。">
+<style>
+  :root {
+    --bg: #fbfbfd;
+    --surface: #ffffff;
+    --text: #16181d;
+    --muted: #61656e;
+    --line: #e6e8ec;
+    --accent: #1f5eff;
+    --accent-soft: #eef3ff;
+    --radius: 14px;
+    --maxw: 940px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1013;
+      --surface: #16191e;
+      --text: #eceef2;
+      --muted: #9aa0ab;
+      --line: #262b33;
+      --accent: #6c9bff;
+      --accent-soft: #1a2233;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                 "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC",
+                 Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .wrap {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- 顶部导航 ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  nav {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand {
+    font-weight: 650;
+    letter-spacing: .02em;
+    color: var(--text);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 22px;
+    font-size: 14.5px;
+  }
+
+  .nav-links a { color: var(--muted); }
+  .nav-links a:hover { color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: 84px 0 64px;
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    flex-wrap: wrap;
+  }
+
+  .avatar {
+    width: 104px;
+    height: 104px;
+    flex: 0 0 104px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 38px;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #1f5eff, #00b3a4);
+    box-shadow: 0 8px 24px rgba(31, 94, 255, .22);
+    user-select: none;
+  }
+
+  .hero-text { flex: 1 1 320px; }
+
+  h1 {
+    margin: 0 0 6px;
+    font-size: 38px;
+    line-height: 1.25;
+    letter-spacing: -.01em;
+  }
+
+  .subtitle {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 17px;
+  }
+
+  .tagline {
+    margin: 0 0 22px;
+    font-size: 17px;
+  }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .tag {
+    font-size: 13.5px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+
+  /* ---------- 区块 ---------- */
+  section {
+    padding: 52px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  h2 {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .lead {
+    margin: 0 0 26px;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -.005em;
+  }
+
+  p { margin: 0 0 14px; }
+
+  .muted { color: var(--muted); font-size: 15px; }
+
+  /* ---------- 卡片网格 ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .07);
+  }
+
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 16.5px;
+    font-weight: 600;
+  }
+
+  .card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.7;
+  }
+
+  /* ---------- 技能 ---------- */
+  .skill-row {
+    display: grid;
+    grid-template-columns: 116px 1fr;
+    gap: 18px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+
+  .skill-row:last-child { border-bottom: 0; }
+
+  .skill-label {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--muted);
+    padding-top: 1px;
+  }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .chip {
+    font-size: 14px;
+    padding: 5px 12px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+
+  @media (max-width: 560px) {
+    .skill-row { grid-template-columns: 1fr; gap: 10px; }
+  }
+
+  /* ---------- 时间线 ---------- */
+  .timeline { position: relative; padding-left: 26px; }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 8px;
+    bottom: 8px;
+    width: 1.5px;
+    background: var(--line);
+  }
+
+  .entry { position: relative; padding-bottom: 26px; }
+  .entry:last-child { padding-bottom: 0; }
+
+  .entry::before {
+    content: "";
+    position: absolute;
+    left: -26px;
+    top: 9px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--bg);
+  }
+
+  .entry-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: baseline;
+  }
+
+  .entry-title { font-weight: 600; font-size: 16px; }
+  .entry-meta { color: var(--muted); font-size: 14px; }
+
+  /* ---------- 联系 ---------- */
+  .contact-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 6px;
+  }
+
+  .contact-list a, .contact-list span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-size: 15px;
+  }
+
+  .contact-list a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  footer {
+    padding: 40px 0 56px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  /* ---------- 入场动画 ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .55s ease, transform .55s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .card:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <span class="brand">王兆霆</span>
+    <div class="nav-links">
+      <a href="#about">关于</a>
+      <a href="#research">研究方向</a>
+      <a href="#skills">技能</a>
+      <a href="#projects">项目</a>
+      <a href="#education">教育</a>
+      <a href="#contact">联系</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ Hero ============ -->
+  <div class="hero">
+    <div class="avatar">王</div>
+    <div class="hero-text">
+      <h1>王兆霆</h1>
+      <p class="subtitle">金融专业硕士（MF）· 量化投资方向</p>
+      <p class="tagline">用数据和代码理解市场。</p>
+      <div class="tags">
+        <span class="tag">多因子选股</span>
+        <span class="tag">机器学习</span>
+        <span class="tag">组合优化</span>
+        <span class="tag">风险管理</span>
+        <span class="tag">Python</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 关于 ============ -->
+  <section id="about" class="reveal">
+    <h2>About</h2>
+    <p class="lead">关于我</p>
+    <p>
+      金融专业硕士在读，研究方向为量化投资。关注如何把金融直觉翻译成可检验的模型，
+      再把模型落地成能跑通的策略——从数据清洗、因子构建，到回测评估与风险控制。
+    </p>
+    <p class="muted">
+      日常主要用 Python 处理行情与财务数据，习惯用回测验证想法而不是停留在纸面。
+      对因子有效性、过拟合识别和交易成本这类“脏活”尤其感兴趣，因为它们往往决定策略能否活到实盘。
+    </p>
+  </section>
+
+  <!-- ============ 研究方向 ============ -->
+  <section id="research" class="reveal">
+    <h2>Research</h2>
+    <p class="lead">研究方向</p>
+    <div class="grid">
+      <div class="card">
+        <h3>多因子选股</h3>
+        <p>因子挖掘与有效性检验，从单因子 IC 分析到多因子合成，构建行业与市值中性化的选股组合。</p>
+      </div>
+      <div class="card">
+        <h3>机器学习与资产定价</h3>
+        <p>树模型与神经网络在收益率预测中的应用，重点处理时序交叉验证、特征衰减与过拟合问题。</p>
+      </div>
+      <div class="card">
+        <h3>组合优化与风险管理</h3>
+        <p>均值—方差、风险平价与约束优化，结合回撤控制与仓位管理构建稳健的组合配置方案。</p>
+      </div>
+      <div class="card">
+        <h3>交易执行与成本建模</h3>
+        <p>考虑冲击成本、流动性与换手约束，让回测结果更接近真实可实现的收益。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 技能 ============ -->
+  <section id="skills" class="reveal">
+    <h2>Skills</h2>
+    <p class="lead">工具与技能</p>
+
+    <div class="skill-row">
+      <div class="skill-label">编程语言</div>
+      <div class="chips">
+        <span class="chip">Python</span>
+        <span class="chip">R</span>
+        <span class="chip">SQL</span>
+        <span class="chip">MATLAB</span>
+        <span class="chip">Bash</span>
+      </div>
+    </div>
+
+    <div class="skill-row">
+      <div class="skill-label">数据 / 库</div>
+      <div class="chips">
+        <span class="chip">pandas</span>
+        <span class="chip">NumPy</span>
+        <span class="chip">scikit-learn</span>
+        <span class="chip">statsmodels</span>
+        <span class="chip">LightGBM</span>
+        <span class="chip">Matplotlib</span>
+      </div>
+    </div>
+
+    <div class="skill-row">
+      <div class="skill-label">数据源</div>
+      <div class="chips">
+        <span class="chip">Wind</span>
+        <span class="chip">Tushare</span>
+        <span class="chip">AKShare</span>
+        <span class="chip">聚宽 / 米筐</span>
+      </div>
+    </div>
+
+    <div class="skill-row">
+      <div class="skill-label">方法</div>
+      <div class="chips">
+        <span class="chip">因子分析</span>
+        <span class="chip">时间序列</span>
+        <span class="chip">回测框架</span>
+        <span class="chip">组合优化</span>
+        <span class="chip">机器学习</span>
+      </div>
+    </div>
+
+    <div class="skill-row">
+      <div class="skill-label">其他工具</div>
+      <div class="chips">
+        <span class="chip">Git</span>
+        <span class="chip">LaTeX</span>
+        <span class="chip">Excel / VBA</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 项目 ============ -->
+  <section id="projects" class="reveal">
+    <h2>Projects</h2>
+    <p class="lead">项目实践</p>
+    <div class="grid">
+      <div class="card">
+        <h3>多因子选股策略回测</h3>
+        <p>基于 A 股全市场数据构建价值、动量、质量类因子，完成 IC/IR 检验与分层回测，输出组合净值曲线及绩效归因。</p>
+      </div>
+      <div class="card">
+        <h3>机器学习选股模型</h3>
+        <p>使用 LightGBM 预测个股未来 20 日超额收益，采用滚动窗口训练以避免前视偏差，并对比线性模型的预测能力。</p>
+      </div>
+      <div class="card">
+        <h3>组合风险监控看板</h3>
+        <p>实时计算组合的波动率、最大回撤、行业暴露与集中度指标，用于持仓风险的日常跟踪与预警。</p>
+      </div>
+      <div class="card">
+        <h3>行情数据自动化管道</h3>
+        <p>定时抓取与清洗行情、财务数据，统一存储为本地数据库，为策略研究提供可复现的数据底座。</p>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:18px">
+      ※ 以上为课程与研究中的实践方向，具体代码与报告可另行提供。
+    </p>
+  </section>
+
+  <!-- ============ 教育 ============ -->
+  <section id="education" class="reveal">
+    <h2>Education</h2>
+    <p class="lead">教育经历</p>
+    <div class="timeline">
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">金融专业硕士（MF）· 量化投资方向</span>
+          <span class="entry-meta">在读</span>
+        </div>
+        <p class="muted" style="margin:4px 0 0">
+          核心课程：投资学、金融计量经济学、衍生品定价、机器学习、资产组合管理。
+        </p>
+      </div>
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">本科阶段</span>
+          <span class="entry-meta">已毕业</span>
+        </div>
+        <p class="muted" style="margin:4px 0 0">
+          经济学 / 金融学相关专业，打下数理与金融基础。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 联系 ============ -->
+  <section id="contact" class="reveal">
+    <h2>Contact</h2>
+    <p class="lead">联系我</p>
+    <p class="muted">欢迎就量化研究、策略讨论或实习机会与我联系。</p>
+    <div class="contact-list">
+      <a href="https://github.com/atgoodboy" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:your-email@example.com">Email</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="year">2026</span> 王兆霆</span>
+    <span>Built with HTML &amp; CSS</span>
+  </footer>
+
+</main>
+
+<script>
+  // 自动更新年份
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // 滚动时渐入
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+</script>
+
+</body>
+</html>
